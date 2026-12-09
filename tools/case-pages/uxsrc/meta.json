@@ -1,15 +1,15 @@
 {
  "halo": {
-  "words": 3499,
-  "mins": 16,
+  "words": 3244,
+  "mins": 15,
   "title": "An SOS you can start with your phone in your bag.",
   "lede": "HalO is a discreet safety ring and companion app concept for women commuting alone in urban and rural India. The ring triggers the emergency. The app handles everything before and after it."
  },
  "reframe": {
-  "words": 3758,
-  "mins": 18,
-  "title": "Make the page easier to read. Keep the reader in charge.",
-  "lede": "Reframe is a reading layer that makes dense government pages easier to read, without letting AI change the rules on them."
+  "words": 4400,
+  "mins": 20,
+  "title": "A reading layer that makes dense government pages easier to read, without letting AI change the rules.",
+  "lede": ""
  },
  "pvr": {
   "words": 1671,
@@ -18,14 +18,14 @@
   "lede": "A concept feature for the PVR Cinemas booking flow. Pick your seats, tap \"See simulated view\", and see the screen from exactly where you'll sit."
  },
  "steer": {
-  "words": 2494,
-  "mins": 12,
+  "words": 2308,
+  "mins": 11,
   "title": "Taking a driving school off the group chat.",
   "lede": "Steer gives supervisors one live view of the school and gives instructors a clear view of the next lesson. Both work from the same record, so a change made at the desk reaches the car, and a lesson logged in the car gets back to the desk."
  },
  "atlas": {
-  "words": 1764,
-  "mins": 9,
+  "words": 1598,
+  "mins": 8,
   "title": "Delegate the work. Keep the judgment.",
   "lede": "A control center that lets people hand multi-step work to AI agents, approve exactly what goes out, and recover the work when a run breaks."
  }
