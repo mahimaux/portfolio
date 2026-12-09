@@ -560,7 +560,7 @@ export const process = [
     "href": "cases/halo.dc.html",
     "thumb": "work/halo.webp",
     "thumbAlt": "The HalO ring and companion app on a phone",
-    "readTime": "16 min read"
+    "readTime": "15 min read"
   },
   {
     "n": "02",
@@ -576,7 +576,7 @@ export const process = [
     "href": "cases/reframe.dc.html",
     "thumb": "work/reframe.webp",
     "thumbAlt": "Reframe running on a tablet",
-    "readTime": "18 min read"
+    "readTime": "20 min read"
   },
   {
     "n": "03",
@@ -608,7 +608,7 @@ export const process = [
     "href": "cases/steer.dc.html",
     "thumb": "work/steer.webp",
     "thumbAlt": "The Steer logo on a laptop",
-    "readTime": "12 min read"
+    "readTime": "11 min read"
   },
   {
     "n": "05",
@@ -624,7 +624,7 @@ export const process = [
     "href": "cases/atlas.dc.html",
     "thumb": "work/atlas.webp",
     "thumbAlt": "ATLAS Mission Control on a tablet",
-    "readTime": "9 min read"
+    "readTime": "13 min read"
   }
 ];
 

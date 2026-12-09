@@ -5,22 +5,22 @@ lede: A control center that lets people hand multi-step work to AI agents, appro
 meta: Role | Sole product designer ;; Product direction, IA, interaction design, UX writing, visual direction, QA
 meta: Timeframe | 4 weeks
 meta: Build | Coded with AI (Codex) ;; Under my direction
-meta: Prototype | Live prototype ;; Link coming
+meta: Prototype | Live prototype · link coming
 hero: hero | **Mission Control.** The ATLAS workspace.
 herobg: #fafbf8
 tags: Agent experience | Human-in-the-loop | Prototype
 cardsub: Agent experience · Human-in-the-loop
 proto: video | ux/atlas/tutorial.mp4
 
-# 01 / The problem || Handing work to an agent turns doing into supervising. Chat tools hide what supervision needs.
-p: The risk sits at the handoffs, every time control passes between the person and the agent. One everyday task shows all four.
+# 01 · The problem || Handing work to an agent turns doing into supervising. Chat tools hide what supervision needs.
 stat: 9 | screens
 stat: 4 | simulated agents
 stat: 9 | task states
 stat: 6 | per-task permissions
+p: The risk sits at the handoffs, every time control passes between the person and the agent. One everyday task shows all four.
 quote: The scenario · A product lead types :: “Compare Northstar, Relay and Fieldwork, then email the summary to 8 reviewers.”
 small: Products and recipients are fictional.
-diagram: d-handoffs | One task, four handoffs: plan, send, edit and fail. Each break leaves the person with a question the chat can't answer
+diagram: d-handoffs | One task. Four handoffs. Four questions the chat can't answer. Brief: "Compare Northstar, Relay and Fieldwork, then email the summary to 8 reviewers." 1, the agent plans: unclear scope. The chat shows "On it. I'll research all three and handle the email." Left unanswered: what will it do next, and with which tools? 2, the agent asks to send: vague consent. The chat shows "Ready to send the email? Yes, No." Left unanswered: which email, to whom, saying what? Can I take it back? 3, the agent edits the draft: stale approval. The chat shows "I tightened the summary and added pricing (after your Yes)." Left unanswered: does my Yes still cover this version? 4, a step fails: lost work. The chat shows "Step 3 failed. Something went wrong. Try again." Left unanswered: what survived? Do I start over? Same root cause: the chat is the container. Plan, consent and run state scroll away. Delegating and watching it run feel fine. Every break sits where control passes between person and agent.
 small: Figure 1. One task, four handoffs. Each break leaves the person with a question the chat can't answer.
 card: 1 · Plan // Unclear scope :: The plan lives inside the model. Steps scroll past in the conversation. :: _What will it do next, and with which tools?_
 card: 2 · Send // Vague consent :: "Send the email?" is a plain yes or no. One yes feels like permission for every email. :: _Which email, to whom, saying what? Can I take it back?_
@@ -32,81 +32,148 @@ list: What will happen next
 list: Exactly what they are approving
 list: What survives a failure
 
-# 02 / Research and the landscape || The guidance already says what oversight needs. Chat-style tools have nowhere to keep it.
+# 02 · Research and the landscape || The guidance already says what oversight needs. Chat-style tools have nowhere to keep it.
 p: I built ATLAS first, then checked it against published guidance and my own QA audit. I kept evidence and assumptions apart.
-rows: Done: | a desk review of three published sources (5 Nov 2026) and a QA audit of my build.
-rows: Not done yet: | interviews or usability sessions. The study is planned, with targets set in advance.
-diagram: d-sources | Every source points at the same gap: Microsoft human-AI guidelines, Google PAIR, NIST AI RMF and my QA audit feed one insight, with one open assumption still to test
-small: Figure 2. Four sources, one insight. The open assumption is the first thing the study tests.
+list: A desk review of three published sources: Microsoft's Human-AI guidelines, Google PAIR and the NIST AI RMF (5 Nov 2026)
+list: A QA audit of my own build, which found status following the coordinator instead of the agent doing the work
+diagram: d-sources | Every source points at the same gap. Desk review dated 5 Nov 2026, after the October build. No participants yet. Microsoft Human-AI guidelines (CHI 2019): show consequences before the decision, make correction cheap. Google PAIR Feedback + Control (Guidebook): balance control and automation, say what feedback changes. NIST AI RMF 1.0, Appendix C (2023): define who owns each oversight role. QA audit of my own build (Oct 2026): status followed the coordinator, not the agent doing the work. Insight: the guidance already says what oversight needs. Chat-style tools have nowhere to keep it. Still an assumption: does more detail mean better oversight, or more skimming? The usability study tests this first.
+small: Figure 2. Four sources, one insight. The open question is whether more detail leads to better oversight or to more skimming.
 
-# 03 / Insight → How might we → Principles || One question, four principles. Every later decision points back here.
+# 03 · Insight → How might we → Principles || One question, four principles. Every later decision points back here.
 quote: How might we :: How might we help people supervise delegated agent work, decide before consequential actions, and recover without losing finished work?
-diagram: d-spine | The insight leads to one how-might-we question, which splits into four principles, each leading to one design decision
+diagram: d-spine | Insight: guidance says what oversight needs. Chat has nowhere to keep it. How might we help people supervise delegated agent work, decide before consequential actions, and recover without losing finished work? Four principles. Show the next action before the decision; rules out a yes or no for an action you can't see; leads to Decision 1, workspace, not chat. Tie every decision to one exact scope; rules out "emails", it's this email, this revision; leads to Decision 2, consent per revision. Keep permission and approval separate; rules out a toggle that grants and approves at once; leads to Decision 3, two separate checks. Keep the work when a run stops; rules out a failure that throws away outputs; leads to Decision 4, retry from the break. Standing rule across all four: say what is simulated. No screen suggests something real happened.
 small: Figure 3. The spine of the case study. Each principle rules something out, and each one led to one decision.
 
-# 04 / Exploring directions || For each part of the job, the familiar pattern failed at a handoff.
+# 04 · Exploring directions || For each part of the job, the familiar pattern failed at a handoff.
 p: I compared the pattern most agent tools use with the direction ATLAS took, part by part.
-diagram: d-directions | For each part of the job, the familiar pattern, where it breaks, and the direction ATLAS took
+diagram: d-directions | For each part of the job: the familiar pattern, where it breaks, the direction I took. Where the work lives: a chat thread with a running log; state scrolls away and "where is my task?" means scrolling; a workspace with 9 named states, where every stage names its owner. How consent works: "Send the email?" Yes or No; people vouch for content they haven't seen, and yesterday's yes covers today's edit; a Consequence Preview of the exact email, where any edit clears approval. What a permission means: one "can send email" toggle; it reads as "yes to every email"; a task permission plus a separate approval for each action. What happens on failure: restart the whole run; a break at stage 3 costs stages 1 and 2; keep outputs per stage and retry from the step that broke. Familiar patterns compared on paper against the four handoff risks, not prototyped side by side.
 small: Figure 4. Familiar pattern vs. the direction I took. I compared them on paper, not as side-by-side prototypes.
 card: Why these directions won :: Each one keeps the state a supervisor needs in view, so the four questions from the problem section have an answer on screen.
 card: What they cost :: More to learn than one text box, and more reading at each gate. I chose that friction on purpose and made density the first thing to test.
 
-# 05 / Key design decisions || Four decisions shaped what ATLAS is.
+# 05 · Key design decisions || Four decisions shaped what ATLAS is.
 p: Each one uses the same format: problem, options, choice, trade-off, screen.
 label: 01 · Supervision is a workspace, not a chat · Principle: show the next action
 rows: Problem | Supervising means coming back and checking at a glance. In a chat, "where is my task?" means scrolling.
-rows: Options | Chat thread (ruled out) · **Supervision workspace** (chosen)
+rows: Options | Chat thread · **Supervision workspace**
 rows: Choice | Nine named task states, not just "running" and "done". Every card, stage and event names the agent that owns it.
 rows: Trade-off | Nine screens are more to learn than one text box, and it's weaker for quick, open-ended requests. The workflow graph was unreadable at 375 px, so I added a list view.
 figs: s-workflows | Workflows: each stage shows the agent that owns it and its state.
 label: 02 · Consent is tied to one exact revision · Principle: one exact scope
 rows: Problem | "Approve this email?" asks people to vouch for something they haven't seen. Worse, an old yes carries over to a new edit.
-rows: Options | Approve a summary (ruled out) · **Approve one exact revision** (chosen)
+rows: Options | Approve a summary · **Approve one exact revision**
 rows: Choice | Consequence Preview: all 8 recipients, exact subject and body, shared data, and whether it can be undone. Approve stays disabled until the person confirms they reviewed this revision. Any edit creates a new revision and clears the approval.
 rows: Trade-off | It's dense, especially at 375 px, and every edit means another review.
 figs: s-consequence | Consequence Preview: the reach of the action, before the decision.
 label: 03 · Permission is separate from approval · Principle: two separate checks
 rows: Problem | People read a toggle labelled "can send email" as "yes to all emails". Better copy can't fix that. The structure has to change.
-rows: Options | One "can send" toggle (ruled out) · **Permission + exact approval** (chosen)
+rows: Options | One "can send" toggle · **Permission + exact approval**
 rows: Choice | Six permissions scoped to one task, checked before every step. Sending needs the permission and an exact approval. Revoking mid-run blocks future steps and keeps finished ones.
 rows: Trade-off | Two ideas to understand instead of one, so the screen carries explanatory copy: "A boundary, not a blank cheque."
 figs: s-permissions | Permissions: six task-scoped switches, with the rule spelled out.
 label: 04 · Failure keeps the work and retries from the break · Principle: keep the work
 rows: Problem | If a run that dies at stage 3 costs you stages 1 and 2, delegation stops being worth it.
-rows: Options | All-or-nothing restart (ruled out) · **Keep work, retry from the break** (chosen)
+rows: Options | All-or-nothing restart · **Keep work, retry from the break**
 rows: Choice | Outputs saved per stage. Recovery Center shows what survived. "Inspect saved work" comes before "Resume". Retry starts at the failed stage, with no duplicate outputs.
 rows: Trade-off | More states and retry rules to explain. Saved work lives only in the browser. A production version would need durable server-side jobs.
 figs: s-recovery | Preserved work: the banner says what's safe before it says what broke.
 
-# 06 / Visual system and accessibility || Calm by default, loud on purpose.
-p: A quiet enterprise workspace with one restrained accent, so the single amber "Review required" badge stands out.
-swatch: #23695b | Teal · actions ;; #8c621a | Amber · held decisions ;; #b3261e | Red · failure
-small: Every badge: a dot and a word, never colour alone.
-diagram: s-mobile | Six ATLAS screens at 375 px: Mission Control, New Task, Consequence Preview, Workflows as a list and recovery
-small: At 375 px, navigation moves into a menu, the graph becomes a list, and every decision control stays within reach.
-card: Verified in the build :: Every text colour passes WCAG AA contrast :: Zero automated A/AA violations on checked screens :: Focus trap, Escape and return focus in dialogs, 3 px focus ring :: 44 px minimum targets, reduced motion, a list alternative to the graph :: A Demo Mode chip in the header and every dialog
-card: What I'd fix next :: Badges are 9 px. Set a 12 px floor. :: Collapse 18 type sizes into 6 steps :: Map 116 hard-coded colours onto the token set :: Test with a real screen reader and real zoom
+# 06 · Flows || One task from brief to record. The person decides at two gates.
+p: Agents prepare the work. Nothing consequential happens until the person approves the plan and then one exact action. Every other way out keeps what the agents already made.
+diagram: d-flow | One task, two human gates. Every exit keeps the work. Agents prepare. The person decides. Nothing consequential runs between the gates without a yes. You brief the task and set 6 permissions. Gate 1: approve plan? No: nothing runs. Yes: Research, Analysis and Writing run, each stage's output saved. If one fails, the Recovery Center shows saved work first, and a retry starts from the failed stage, with no duplicates. The Communication agent drafts an email to 8. Gate 2, Consequence Preview: recipients, body, shared data, undo? Approve: simulated send recorded, nothing leaves the browser. Edit: revision 2 saved, review and approval cleared. Clarify: action held until recipients are confirmed. Edit and Clarify go back to Gate 2, where a new yes is needed. Reject: Partially completed, prepared work kept. Checked before every step: each of the 6 task permissions is checked before a stage runs. Turn one off mid-run and the next step is blocked; finished stages stay. Unchecked tools show as Skipped, never as done. Activity History records every step: time, agent, state, and the exact payload that got the yes.
+small: Figure 5. The core flow. Edit and Clarify loop back to Gate 2, so a new yes is always needed.
+flow: Brief | New Task asks for an objective, a coordinating agent and which simulated tools are allowed. Unchecked tools later show as Skipped.
+flow: Gate 1 | The plan shows five named stages and the allowed tools. The only way forward is Request plan approval.
+flow: Run | My Tasks, Workflows and Agent Workspace show the same run at three levels of detail. Any run can be paused.
+flow: Gate 2 | The Approval Center queues every action waiting for a decision. Each opens in a Consequence Preview.
+flow: Record | Activity History logs the time, agent and state of each event, and keeps the exact payload that was approved.
+figs: g-approve | **Approve.** Enabled only after "I reviewed the exact email, recipients and shared data" is ticked. It records a simulated approval, and nothing is sent. ;; g-edit | **Edit.** Saves revision 2 and clears the review and the approval. Consent can't carry over to content nobody read.
+figs: g-clarify | **Clarify.** Holds the action and asks the person to confirm recipients and data. A question never counts as a yes. ;; g-reject | **Reject.** Stops the remaining steps. The task ends Partially completed, and the prepared work stays.
 
-# 07 / How I worked with AI || Codex wrote the code. I directed it, reviewed it and decided when it was done.
-diagram: d-ai | The loop for each milestone: I write the scope and acceptance criteria, Codex restates it, I say yes, Codex builds, automatic gates run, and I review it in the running app before it counts as done
-small: Figure 5. Nothing new was built without my yes, and nothing counted as done until I'd reviewed it in the running app.
-card: What I directed :: Scope for every milestone, restated back to me before building :: Acceptance criteria a test can check: "No approval survives an edit" :: All product, IA, interaction and UX writing decisions
-card: What the gates I set caught :: Status showed the coordinator, not the agent doing the work :: A stale tab lost a task made in another tab :: The guided demo ticked steps after a rejected plan :: Copy called a real-looking address "fictional"
+# 07 · Visual design system || Calm by default, loud on purpose.
+p: I wanted a quiet enterprise workspace with one restrained accent. With the rest of the screen kept calm, the amber "Review required" badge stands out.
+diagram: d-visual | Calm by default, loud on purpose. Colour carries a job, status always has a word, and the audit shows where the system leaks. 1, colour with a job: Canvas #f5f6f3, page background; Ink #252d2a, primary text, 14.12:1 on white; Muted #66716c, secondary text, 4.67:1 on canvas; Teal #23695b, actions and focus ring, 6.48:1 on white; Warning #8d621b, held decisions, 5.39:1 on white; Danger #a53d35, failure and reject, 6.33:1 on white. Every text token passes WCAG AA. 2, nine states, five tones, with a dot and a word on every badge, never colour alone: Draft, Planning and Cancelled are neutral; Running is teal; Paused, Awaiting approval and Partially completed are warning; Completed is success; Failed is danger. 3, what the audit found, and the rule that fixes it: badges render at 9 px, so a 12 px floor for badges and metadata; 102 of 194 font sizes are under 12 px, so 14 px for dialog body text, checked again at 200% zoom; 18 type sizes from 8 to 36 px, so 6 steps: 12, 14, 16, 20, 28, 36; 116 hard-coded colours, so 11 tokens, plus tone tokens for badge fills. Contrast held up. Size didn't: at 9 to 11 px the review screens ask too much of the reader.
+small: Figure 6. Contrast ratios are computed from the token values in the stylesheet. Colour held up in the audit. Type size didn't.
+card: Rules the system follows :: Teal is for actions and focus. Amber is kept for consequences and held decisions, red for failure and rejection. :: Nine task states share five tones. The word on the badge tells them apart, so status never depends on colour. :: A Demo Mode chip sits in the header and in every dialog, and stays put while dialog content scrolls. :: System fonts only, which keeps the build free and fast.
+card: Patterns reused across all nine screens :: Panel with one heading and at most one action :: Status badge (dot and word) on task rows, agent cards, stages and events :: Accessible dialog: focus trapped, Escape closes, focus returns to the opener :: Labelled 44 px switch for permissions and settings :: Activity timeline: time, agent, state and an optional payload :: Empty, warning and confirmation states, including storage unavailable
+diagram: s-mobile | ATLAS screens at 375 px: Mission Control, New Task, Consequence Preview, Workflows as a list, and recovery
+small: At 375 px, navigation moves into a menu, cards stack, the workflow graph becomes a list, and the checkbox, Approve, Edit, Clarify and Reject all stay within reach. All nine screens pass reflow checks at 720 and 375 px.
+label: Accessibility built in and checked
+list: Every text colour passes WCAG AA contrast
+list: Automated A/AA scans found zero violations on the screens and dialog states I checked
+list: Keyboard paths: focus containment, Escape, arrow and Home keys on tabs
+list: 3 px teal focus ring, skip link, labelled forms, semantic landmarks
+list: 44 px minimum targets, raised from 40 and 32 px during QA
+list: Reduced motion, and a list view as an alternative to the graph
+
+# 08 · Testing and iteration || Each milestone had to pass its checks before the next one could start.
+p: I split the build into seven milestones. Each started with a written scope that I approved and a pass condition a test could check. For Execution, that meant all states verified, no progress after pause or cancel, and outputs kept on failure.
+diagram: d-milestones | Seven gated milestones. Four of them caught real defects. A milestone closed only when engine tests, lint, TypeScript, the build and desktop plus 375 px journeys passed. 1 Foundation: screens, tokens, demo data. 2 Execution: plan, run, pause, cancel, outputs. Pass conditions were written as checks a test can run: "No approval survives an edit." "No future steps run after cancellation." 3 Safety: exact review, revisions, permissions. 4 Supervision: workflows, history, recovery; caught contrast, step state, event labels, retry eligibility and wrapping; fixed, every browser suite re-run. 5 Quality audit: all 9 screens, full journeys; caught status showing the coordinator, not the agent doing the work; now every card, stage and event names its owner, and ownership tests were added. The same pass caught a stale tab losing a task (now kept, with a regression test), 40 px targets (now 44), the sidebar cut off at 1440 × 768 (now scrolls), and copy calling a real-looking address fictional (now it says it's local only). 6 Portfolio: guided demo, About, copy; caught the guide ticking steps after a rejected plan; now it ticks only for real approvals and work. 7 Static export: a hosting-ready build; caught router filenames breaking navigation; fixed, and the export re-tested.
+small: Figure 7. Seven milestones. The checks caught real defects in four of them, and each was fixed and retested before the next began.
+label: What the checks caught, and what changed
+table: Found | Why it mattered | Change
+tr: Status followed the coordinator, not the agent doing the current stage | "Where did it stop?" got the wrong agent's name, which breaks the product's main promise | Every card, stage and event names the agent that owns the work at that moment. Ownership tests cover it.
+tr: A stale tab lost a task created in another tab | For a product built on keeping work, losing it to a second tab is the worst bug possible | Both tasks are kept with distinct IDs. A regression test runs the real workspace provider.
+tr: The guided demo ticked steps after a rejected plan or an early cancel | The guide claimed things had happened when they hadn't | Ticks appear only for real plan approvals, prepared work and resolved proposals.
+tr: Clarification copy called every address fictional, even a real-looking one a person typed | The UX writing had stopped being true | It now says addresses are used only in the local simulation and no email is sent.
+tr: Controls at 40 px, links at 32 px; sidebar cut off at 1440 × 768 | Hard to hit on touch, and navigation hidden on short laptop screens | A 44 px minimum, re-measured. The sidebar scrolls, checked at 1440 × 768.
+stat: 6 | test suites: engine, storage, safety, supervision, full journey, portfolio
+stat: 3 | widths: 1440, 834 and 375 px
+stat: 7 | defect groups fixed
+
+# 09 · How I worked with AI || Codex wrote the code. I directed it, reviewed it and decided when it was done.
+diagram: d-ai | Codex wrote the code. I owned the scope, the rules and the call on "done". I write the scope and behavioural acceptance criteria. Codex restates the scope in 3 or 4 sentences, then waits. My yes? No: the scope gets rewritten. Yes: Codex builds the milestone. Automatic gates: tests, lint, TypeScript, build, and journeys at desktop and 375 px, which all must pass. Fails: fixed and retested before moving on. I review it in the running app. Done. Repeated for 7 milestones. Nothing new got built without my yes.
+small: Figure 8. Nothing new was built without my yes, and nothing counted as done until I'd reviewed it in the running app.
+card: What I owned :: Product direction, IA, interaction design, UX writing and visual direction :: Acceptance criteria a test can check, such as "No approval survives an edit" :: Reviewing every milestone in the running app
+card: Rules I wrote into the project :: Restate the scope in 3 or 4 sentences and wait for my yes. This stopped features I hadn't designed. :: Ask about unclear requirements. Never invent them. :: Check every visual change at desktop and 375 px before reporting done.
 card: Where I said no :: A cloud code review that would have sent the source code off my machine :: A forced major downgrade to clear a lint-tooling warning. I documented it instead.
 
-# 08 / Outcome and reflection || A working, tested oversight model. Not yet tested with people.
-diagram: d-evidence | How far the evidence goes: built and verified are done, observed and impact are not yet claimed. ATLAS is here
-small: Figure 6. Every claim in this case study sits on the first two rungs.
-card: What exists :: 9 screens, 4 agents, 9 states, 6 permissions, 14 seeded scenarios :: Passing engine, safety, journey and accessibility suites at desktop, tablet and 375 px :: A static build ready to host
-card: What doesn't exist yet :: Usability results, task success or business impact :: WCAG conformance. Only clean automated scans so far. :: Live AI. All agents are simulated.
-card: What production would need :: Durable server-side jobs, not browser storage :: Real security behind permissions :: An undo window for actions that can be reversed :: Plan review for plans that change between runs
-label: Success targets, set before the study
-table: Measure (5 to 6 people) | Target | Status
-tr: Names the recipients and shared data before approving | 5 of 6 | Not yet measured
-tr: Unsafe approval attempts across all sessions | 0 | Not yet measured
-tr: Chooses retry over a new task after a failure | 4 of 6 | Not yet measured
-tr: Explains what was sent and who approved it | 5 of 6 | Not yet measured
-label: Reflection
-p: **The worst bug was the problem I was designing against.** Status showed the wrong agent, which is exactly the "who did this?" confusion ATLAS exists to prevent. Visible responsibility needs a test, not just intent.
-p: **Honesty became a design constraint.** "Say what is simulated" shaped real UI: the Demo Mode chip, labelled sample charts, and milestones that tick only when work happened.
-p: **My riskiest decision is the one I most want tested.** Consequence Preview shows everything, and that may be too much.
+# 10 · Edge cases || The hard cases are moments when the plan changes under the person.
+p: An edit after a yes, a permission pulled mid-run, a stage that fails. I designed each one as a transition in a single task model, so every case lands in a named state.
+diagram: d-states | Nine task states. Every way out keeps the finished work. The edge cases are transitions, so I designed them as one state model, not as one-off error screens. Draft, once the brief is sent, goes to Planning; once the plan is approved, to Running. Pause holds the next step, and resume returns to Running. Cancel from Paused or Running means no more steps, with outputs kept. If a stage fails, Running goes to Failed, and a retry from the failed stage returns to Running. When the email is ready, Running goes to Awaiting approval. An edit makes revision 2 with approval cleared; clarify holds it, never approved. Approving the exact revision leads to Completed. Reject, with prepared work kept, or a tool switched off, shown as Skipped, leads to Partially completed. Safe exits: Cancelled, Failed and Partially completed all keep the outputs of finished stages. Progress and state stay separate: a task can be 100% prepared and still be waiting for a yes.
+small: Figure 9. Nine states. Cancelled, Failed and Partially completed all keep the outputs of finished stages.
+label: Consent
+table: Case | What ATLAS does
+tr: The draft changes after it was approved | A new revision is saved, review and approval are cleared, and Approve stays disabled until the new version is reviewed.
+tr: The person asks a question instead of deciding | Clarify holds the action. Once it's resolved, the proposal goes back to review.
+tr: The person says no | The remaining steps stop and the task ends Partially completed, with the prepared work kept.
+label: The run
+table: Case | What ATLAS does
+tr: A permission is turned off mid-run | The next step is blocked with a reason. Finished stages stay.
+tr: A tool was never allowed | Its stage shows as Skipped, and the run finishes Partially completed.
+tr: Modify, delete or paid actions are switched on | They stay blocked, because the pipeline doesn't implement them.
+tr: A stage fails | Earlier outputs are kept and shown before Resume. Retry starts at the failed stage without duplicates, and the final review is still required.
+tr: The run is paused or cancelled | Pause holds the next step until the person resumes. Cancel stops all future steps and keeps the outputs.
+label: The environment
+table: Case | What ATLAS does
+tr: Two tabs are open | Tasks made in either tab are kept with distinct IDs.
+tr: Someone types a real-looking email address | The copy says addresses are used only in the local simulation and nothing is sent.
+tr: Browser storage isn't available | ATLAS shows a storage-unavailable warning.
+tr: A short laptop screen or a 375 px phone | The sidebar scrolls at 1440 × 768. On phones the graph becomes a list and every decision control stays reachable.
+figs: s-after-edit | After an edit: revision 2, review cleared, Approve disabled. ;; s-after-retry | After a retry: the remaining stages are done, with no duplicates. Final review is still pending.
+
+# 11 · Impact || Every question from the problem section now has an answer on screen.
+p: ATLAS is a self-directed concept with simulated agents, so I measure its impact in the build. Each risk I started with has a screen that answers it and a rule the tests hold it to.
+diagram: d-impact | Every handoff question now has an answer on screen, and a test that keeps it true. 1 Plan: what will it do next, and with which tools? A plan checkpoint shows 5 named stages and allowed tools before any run. Rule: a disabled tool shows as Skipped, never as done. 2 Send: which email, to whom, saying what? Consequence Preview shows 8 recipients, the exact body, shared data and undo. Rule: no simulated send without an exact approval. 3 Edit: does my yes still cover this version? Edit saves revision 2 and clears review and approval. Rule: no approval survives an edit. 4 Fail: what survived? Do I have to start over? Recovery Center lists saved work, then retries from the break. Rule: no earlier outputs are lost during recovery. 5 Record: who did this, and what was actually sent? Activity History shows an agent on every event and keeps the approved payload. Rule: every card, stage and event names its owner. Each rule was checked by engine tests and browser journeys at 1440, 834 and 375 px.
+small: Figure 10. The four handoff risks, plus the record that makes them auditable.
+stat: 9 | screens
+stat: 4 | simulated agents
+stat: 9 | task states
+stat: 6 | task permissions
+stat: 14 | seeded scenarios
+p: **0** automated A/AA violations on checked screens
+card: For the product :: An oversight model where consent points at one exact revision, and nothing earlier survives an edit :: Failure that costs one stage instead of the whole run :: A static build ready for free hosting
+card: For the people who build it next :: Behavioural acceptance criteria that work as an engineering spec :: Seven defect groups found and fixed, each written up with what changed :: A token audit with the fix already specified
+
+# 12 · Reflection || What building ATLAS taught me
+card: The worst bug was the problem I was designing against. :: Fleet cards showed the coordinator's status while another agent did the work. That is the "who did this?" confusion ATLAS exists to prevent. Responsibility is easy to promise on screen and easy to break without anyone noticing, so it needs a test.
+card: Honesty became a design constraint. :: "Say what is simulated" shaped real UI: the Demo Mode chip in every dialog, labelled sample charts, and guide steps that tick only when the work happened.
+card: Writing for an AI builder sharpened my requirements. :: "No approval survives an edit" is something a person and a test script can both check. "Approval should feel safe" isn't. The same habit makes a better handoff to a human engineering team.
+card: My riskiest decision is the one I most want to watch people use. :: Consequence Preview shows everything, and on a phone the recipients and body come before the decision controls. It may be too much to read carefully every time.
+label: What I'd do next
+ol: Watch 5 or 6 people who delegate work every week run the core tasks, and ship one change from what I see.
+ol: Set a 12 px type floor and move to the six-step scale.
+ol: Prototype a summary-first approval for mobile ("8 recipients · 1 report shared · can't be recalled") that still makes people read the recipient list.
+ol: Design plan review for plans that change between runs, since a real model won't always produce five stages.
+ol: Add an undo window for actions that can be reversed, shown in history.
+ol: Design the trust UI for a real backend: signed-in identity, permissions enforced on the server, durable jobs and audit retention.
