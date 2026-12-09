@@ -5,7 +5,7 @@ import re, json, math, html as H, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = HERE
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'cases'))
-ORDER = ['halo', 'reframe', 'steer', 'atlas', 'lineage']
+ORDER = ['halo', 'reframe', 'pvr', 'steer', 'atlas']
 WPM = 220
 
 src = open(f'{S}/cdgen.py', encoding='utf-8').read()
@@ -199,7 +199,12 @@ def render(slug, blocks):
                 o.append(f'<div class="rv hard card person"><img src="{img(slug, num)}" alt="" loading="lazy" width="{w}" height="{h}"><div style="display:flex;flex-direction:column;gap:9px">{card_html(rest.strip())}</div></div>')
         elif k == 'stat':
             ss = run('stat')
-            o.append('<div class="stats">' + ''.join('<div class="rv stat"><span class="display">{}</span><span>{}</span></div>'.format(*[inl(x.strip()) for x in s.split('|', 1)]) for s in ss) + '</div>')
+            def st(x):
+                n, _, t = x.partition('|')
+                lb, _, t = t.rpartition(';;')
+                lb = f'<span class="mono lbl" style="color:var(--lime);font-size:10.5px">{inl(lb.strip())}</span>' if lb.strip() else ''
+                return f'<div class="rv stat">{lb}<span class="display">{inl(n.strip())}</span><span>{inl(t.strip())}</span></div>'
+            o.append('<div class="stats">' + ''.join(st(x) for x in ss) + '</div>')
         elif k in ('figs', 'figs3'):
             items = [x for x in v.split(';;')]
             i += 1
@@ -221,6 +226,8 @@ def render(slug, blocks):
                 o.append('<ul class="dots ol">' + ''.join(f'<li class="rv"><span class="dot mono">{ix + 1}</span><span>{inl(l)}</span></li>' for ix, l in enumerate(ls)) + '</ul>')
             else:
                 o.append('<ul class="dots">' + ''.join(f'<li class="rv"><span class="dot"></span><span>{inl(l)}</span></li>' for l in ls) + '</ul>')
+        elif k == 'chips':
+            o.append('<div class="rv" style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">{inl(t.strip())}</span>' for t in v.split('|')) + '</div>'); i += 1
         elif k == 'swatch':
             items = [x.split('|') for x in v.split(';;')]
             o.append('<div class="rv swatches">' + ''.join(f'<div class="sw"><i style="background:{c.strip()}"></i><span class="mono lbl">{inl(t.strip())}</span></div>' for c, t in items) + '</div>'); i += 1
@@ -247,6 +254,8 @@ def words(head, secs):
     for s in secs:
         t += [s['eb'], s['h']]
         for k, v in s['blocks']:
+            if k == 'diagram':
+                continue
             if k in ('figs', 'figs3') or k.startswith('phones'):
                 v = ' '.join(x.partition('|')[2] for x in v.split(';;'))
             elif k == 'person':
@@ -278,6 +287,7 @@ def page(slug, head, secs, nxt, nhead, mins):
             js = "(function(){var b=document.getElementById('proto'),d=document.getElementById('vdlg');if(!b||!d||!d.showModal)return;var v=d.querySelector('video');b.addEventListener('click',function(e){e.preventDefault();d.showModal();v.play().catch(function(){});});document.getElementById('vx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){v.pause()});})();"
         else:
             proto = f'<a class="btn proto-btn rv" href="{H.escape(href, quote=True)}" target="_blank" rel="noopener" style="--btn-bg:var(--lime)">{box.format(ext)}<span class="btn-label">View tutorial/prototype<span class="sr-only"> (opens in a new tab)</span></span></a>'
+    lede = f'<p class="rv" style="margin:0;max-width:60ch;font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em">{inl(head["lede"])}</p>' if head.get('lede') else ''
     hero = ''
     if head.get('hero'):
         n, _, cap = head['hero'].partition('|')
@@ -304,7 +314,7 @@ def page(slug, head, secs, nxt, nhead, mins):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(head["name"])} · Mahima Shastry</title>
-<meta name="description" content="{H.escape(head["lede"], quote=True)}">
+<meta name="description" content="{H.escape(head.get("lede") or plain(head["title"]), quote=True)}">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script src="nav-hide.js" defer></script>
@@ -335,7 +345,7 @@ def page(slug, head, secs, nxt, nhead, mins):
     <div style="display:flex;flex-wrap:wrap;gap:36px 48px;align-items:flex-start;margin-top:18px">
       <div style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
         <h2 class="display" style="margin:0;font-size:clamp(28px,4vw,56px);line-height:1;max-width:20ch">{inl(head["title"])}</h2>
-        <p class="rv" style="margin:0;max-width:60ch;font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em">{inl(head["lede"])}</p>
+        {lede}
         {proto}
         {intro}
         {tags}

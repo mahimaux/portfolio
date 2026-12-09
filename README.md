@@ -34,7 +34,7 @@ The contact form posts to FormSubmit (`formsubmit.co`) at the address in `lib/co
 
 ### Case-study pages
 
-The five UX case studies (`public/cases/{halo,reframe,steer,atlas,lineage}.dc.html`) are generated from the text files in `tools/case-pages/uxsrc/`. Their screenshots are in `public/cases/ux/<case>/`. To change a case study, edit its `.txt` file and run:
+The five UX case studies (`public/cases/{halo,reframe,pvr,steer,atlas}.dc.html`) are generated from the text files in `tools/case-pages/uxsrc/`. Their screenshots are in `public/cases/ux/<case>/`. To change a case study, edit its `.txt` file and run:
 
 ```bash
 python3 tools/case-pages/uxgen.py
