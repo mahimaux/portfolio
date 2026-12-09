@@ -5,7 +5,7 @@ import re, json, math, html as H, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = HERE
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'cases'))
-ORDER = ['halo', 'reframe', 'steer', 'atlas', 'lineage']
+ORDER = ['halo', 'reframe', 'pvr', 'steer', 'atlas']
 WPM = 220
 
 src = open(f'{S}/cdgen.py', encoding='utf-8').read()
@@ -221,6 +221,8 @@ def render(slug, blocks):
                 o.append('<ul class="dots ol">' + ''.join(f'<li class="rv"><span class="dot mono">{ix + 1}</span><span>{inl(l)}</span></li>' for ix, l in enumerate(ls)) + '</ul>')
             else:
                 o.append('<ul class="dots">' + ''.join(f'<li class="rv"><span class="dot"></span><span>{inl(l)}</span></li>' for l in ls) + '</ul>')
+        elif k == 'chips':
+            o.append('<div class="rv" style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">{inl(t.strip())}</span>' for t in v.split('|')) + '</div>'); i += 1
         elif k == 'swatch':
             items = [x.split('|') for x in v.split(';;')]
             o.append('<div class="rv swatches">' + ''.join(f'<div class="sw"><i style="background:{c.strip()}"></i><span class="mono lbl">{inl(t.strip())}</span></div>' for c, t in items) + '</div>'); i += 1

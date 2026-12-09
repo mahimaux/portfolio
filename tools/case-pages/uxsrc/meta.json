@@ -11,6 +11,12 @@
   "title": "Make the page easier to read. Keep the reader in charge.",
   "lede": "Reframe is a reading layer that makes dense government pages easier to read, without letting AI change the rules on them."
  },
+ "pvr": {
+  "words": 1671,
+  "mins": 8,
+  "title": "Know your view before you pay for the seat",
+  "lede": "A concept feature for the PVR Cinemas booking flow. Pick your seats, tap \"See simulated view\", and see the screen from exactly where you'll sit."
+ },
  "steer": {
   "words": 2494,
   "mins": 12,
@@ -22,11 +28,5 @@
   "mins": 9,
   "title": "Delegate the work. Keep the judgment.",
   "lede": "A control center that lets people hand multi-step work to AI agents, approve exactly what goes out, and recover the work when a run breaks."
- },
- "lineage": {
-  "words": 3082,
-  "mins": 15,
-  "title": "Creative Lineage Canvas - Recover the shadow. Keep the progress.",
-  "lede": "Creative Lineage Canvas helps a designer bring back an earlier approved element while keeping the rest of the poster as it is today."
  }
 }

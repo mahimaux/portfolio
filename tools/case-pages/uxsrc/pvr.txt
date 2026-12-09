@@ -1,0 +1,93 @@
+kicker: PVR Cinemas · Personal concept
+name: PVR Cinemas
+title: Know your view before you pay for the seat
+lede: A concept feature for the PVR Cinemas booking flow. Pick your seats, tap "See simulated view", and see the screen from exactly where you'll sit.
+meta: My role | Solo: research, UX, UI, 3D, prototype
+meta: Platform | Mobile web and desktop
+meta: Testing | 2 rounds: 3, then 5 people
+meta: Type | Personal concept
+hero: hero | This is a personal concept, not an official PVR product. The auditorium is made up and does not match any real hall.
+herobg: #000000
+tags: Booking flow | 3D seat view | Mobile web + desktop | Usability testing
+cardsub: Booking flow · 3D seat view
+
+# 01 / Problem || A seat map can't show you the screen
+p: Every booking app gives you the same grid of little squares. You can see the row, the price and which seats are taken, but you can't see how the screen will look from any of them.
+p: So people guess, and they only find out if they guessed well when the lights go down. By then they've paid.
+quote: :: How might we show people the view from their seat before they pay, without making booking any longer?
+card: Too close :: Front rows mean a sore neck and a screen too big to take in.
+card: Too far off to the side :: Side seats see a skewed, stretched picture.
+card: Paying more, unsure why :: Recliners and sofas cost more, but the map can't show if the view is worth it.
+card: Groups split across zones :: Friends booking together often end up in different rows and seat types.
+
+# 02 / Why this || Why I chose this
+p: I once booked a seat that looked perfect on the map, in a good row at a fair price. Once the film started, I spent most of it tilting my head up at a stretched screen.
+p: Picking a seat takes a few seconds, and you live with the choice for the whole film.
+p: I like B2C problems like this one, where a small detail in an app changes how someone's evening goes.
+h: How I built it
+p: I modelled the hall in Meshly, lit it in Unity, and built a working web prototype so testers could try it on their own phones.
+chips: Meshly: 3D model | Unity: lighting | React + Three.js: web prototype
+
+# 03 / Research || What people told me
+p: I read app store reviews and forum threads where people talk about bad seats, then chatted with moviegoers about how they actually pick one. Three things kept coming up.
+card: People pick seats by habit :: "Never the first three rows" or "always the middle". People fall back on rules like these because the map gives them nothing better to go on.
+card: Upgrades feel like a gamble :: People wanted to know if a recliner or sofa at the back had a better view or was just a comfier seat.
+card: Bad seats get remembered :: A bad view sticks with people longer than a good one, and they tend to blame the cinema for it.
+
+# 04 / Solution || Why a 3D view, and why there
+p: People already know how to book a movie on PVR, so I left the booking screens as they are. The preview is one optional extra you can open once you've picked seats.
+rows: A 3D model of the hall | Photos would mean someone shooting every seat in every hall. A 3D model can be built from the seat layout a cinema already has, and then every seat has a view.
+rows: Open it after picking seats | The preview is there to check a choice. People who know what they want can skip it and book as usual.
+rows: A yellow button beside the title | "See simulated view" sits in the title row on mobile and in the booking panel on desktop. It's easy to find, and "Proceed" is still the main button.
+rows: The camera flies into your seat | The view starts wide and glides down to your seat, so you see where you are in the room before you look at the screen.
+rows: A concept label and a fallback | A label in the view says it's a concept. If 3D can't load, people get a flat diagram with their seat marked. With reduced motion turned on, the camera skips the flight and goes straight to the seat.
+
+# 05 / Screens || The screens
+p: On desktop I followed PVR's own seat page closely: seats grouped by type, and a booking panel on the right with the seat info, price breakdown and "Proceed".
+figs: desktop | The desktop seat page with seats picked in two zones. The view button is in the booking panel.
+figs: row-b | Row B, Standard ;; row-g | Row G, Luxe Sofa
+p: These two seats are in the same hall. From row B the screen sits right above you, while row G costs more and fits the whole screen in view.
+h: On the phone
+p: I designed the phone layout first. The view button sits beside the movie title, each seat type is a large card you tap, and the total and "Proceed to checkout" stay at the bottom of the screen.
+p: In the 3D view you drag to look around, and "Reset view" turns you back to face the screen.
+phones3: phone-seats | Pick seats across types ;; phone-view | See the view from each
+
+# 06 / Testing || What testing changed
+p: I tested in two rounds. The first, with three people, was about whether the feature worked at all. Five more people then tried the fixed version, and this time the question was whether it helped them pick a seat.
+label: Round 1 · 3 people
+h: Fix 1: it broke on small phones
+p: All three ran into layout problems on their phones. Text wrapped in odd places, buttons got cramped, and parts of the screen didn't fit. I went through the whole flow at phone and desktop sizes and fixed each problem they hit.
+h: Fix 2: "What if my seats are in different zones?"
+p: One tester asked what happens when you book for a group and the seats are spread out, say one Standard seat and one Luxe Sofa. The first version only showed one seat.
+p: Now people can pick several seats in any mix of zones. A seat switcher at the top of the view lists them, and tapping one glides the camera over to that seat, so you can compare views on the same screen.
+phones3: t1-before | Before: one seat ;; phone-view | After: switch seats
+label: Round 2 · 5 people
+h: Fix 3: Help me find a good seat
+p: The view told people how their seat looked, but they still had to find a good seat on their own first. One tester asked for the app to suggest the best seats in each zone and say why in one line.
+list: Each seat type now suggests the best free pair with a short reason, such as "Centre of the row, with the whole screen in view." One tap picks both, and you can still choose by hand.
+list: Best view seats are marked on the map, so good seats stand out before you tap anything.
+list: "Best view" comes from the room itself: how much of your view the screen fills, and how far off centre you sit. It's a concept with no real bookings, so I didn't use "most picked".
+phones3: t2-before | Before: no help choosing ;; t2-after | After: a pick and a reason
+h: Fix 4: Too much yellow
+p: My first marks made things harder to read. Best view seats were filled with gold, close to the yellow of a seat you've picked, so testers couldn't always tell their seats from the suggested ones. In the 3D hall view, circle badges crowded the rows, and nothing showed which seat you were about to tap.
+list: On the map, best view seats are white with a gold outline and a star. Only your own seats are filled yellow, and the star means colour isn't the only signal.
+list: In the hall view, your seats get a yellow outline and a name tag (D5, D6) instead of pins.
+list: Hovering, tapping or tabbing to a seat outlines it in white and shows its name, such as "Row F, seat 6", before you commit.
+list: The badges became small plain stars, gold for best view and white for next best. On a phone they shrink to fit the gap between seats.
+figs: t3-before | Before: G7 is picked, but can you spot it? ;; t3-after | After: only your seat is filled
+figs: hall-before | Before: circles and pins ;; hall-after | After: outlines, tags and plain stars
+p: Along with these fixes I added two things of my own: a "View hall" button that shows the whole room from above, where you can tap a seat to move to it, and a fallback that marks the next best seats when the best ones are sold out.
+
+# 07 / What's next || What I'd do next
+p: Since this is a concept, I have no usage data yet. If I took it further, I would:
+list: Track how often people change seats after opening the view, and whether booking takes longer or shorter.
+list: Build each hall's model from the seat layout data cinemas already have, and check it against the real room.
+list: Let people preview a seat straight from the map, before they select it.
+list: Ask how many tickets people want, so the suggestion isn't always a pair.
+list: Describe the view in words for screen reader users, and mark wheelchair spaces in the 3D room.
+list: Check load times on budget Android phones over mobile data.
+h: What I learned
+p: Most of the work was deciding what to leave alone. People already know how to book a movie, so I added one optional step and kept the rest of the flow where they expect it.
+p: My testers found layout bugs on their phones that I hadn't seen on mine. The question about groups also changed the feature: it started as a view from one seat, and now you can compare every seat in your booking.
+p: The second round showed me that a mark meant to help can still confuse. My first best view highlight was nearly the same yellow as a picked seat. Now a yellow fill only ever means "your seat", and every mark also has a shape, a star or an outline, so nobody has to rely on colour alone.
+small: Personal concept. Not affiliated with or endorsed by PVR INOX. The auditorium, showtimes and prices are made up, and the movie title is used only as sample content.
