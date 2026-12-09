@@ -25,8 +25,8 @@ p: I once booked a seat that looked perfect on the map, in a good row at a fair 
 p: Picking a seat takes a few seconds, and you live with the choice for the whole film.
 p: I like B2C problems like this one, where a small detail in an app changes how someone's evening goes.
 h: How I built it
-p: I modelled the hall in Meshly, lit it in Unity, and built a working web prototype so testers could try it on their own phones.
-chips: Meshly: 3D model | Unity: lighting | React + Three.js: web prototype
+p: I modelled the hall in Meshy, lit it in Unity, and built a working web prototype so testers could try it on their own phones.
+chips: Meshy: 3D model | Unity: lighting | React + Three.js: web prototype
 
 # 03 / Research || What people told me
 p: I read app store reviews and forum threads where people talk about bad seats, then chatted with moviegoers about how they actually pick one. Three things kept coming up.
