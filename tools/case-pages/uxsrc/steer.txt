@@ -13,6 +13,7 @@ herobg: #1c1d21
 tags: Field research | Web app | Instructor app | Accessibility
 cardsub: Operations · Web + mobile
 proto: link | https://www.figma.com/proto/ZlzlXMaPPuVAcK6kSnrsQM/Steer---Driving-school-data-management-system?node-id=96-2264&p=f&viewport=134%2C182%2C0.03&t=yN7qZ9nTDfqhFVAL-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=201%3A3331&page-id=7%3A4
+tutorial: ux/steer/tutorial.mp4
 
 # 00 / Overview || Problem and solution
 card: Problem :: Small driving schools keep lessons, fees, documents and vehicles in paper registers, Excel and WhatsApp. None of them update each other, so a clash, an unpaid fee or a missing document shows up only once it has already cost a lesson.

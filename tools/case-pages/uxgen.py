@@ -281,12 +281,18 @@ def page(slug, head, secs, nxt, nhead, mins):
         play = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>'
         ext = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>'
         box = '<span class="btn-arrow" style="background:var(--paper);color:var(--ink);border-right:2px solid var(--ink)">{}</span>'
-        if kind == 'video':
-            proto = f'<a class="btn proto-btn rv" id="proto" href="{H.escape(href, quote=True)}" style="--btn-bg:var(--lime)" aria-haspopup="dialog">{box.format(play)}<span class="btn-label">View tutorial/prototype</span></a>'
-            dlg = f'<dialog class="vdlg" id="vdlg" aria-label="{H.escape(head["name"], quote=True)} tutorial video"><div class="vbar"><span class="mono">{inl(head["name"])} · tutorial</span><button class="vx" type="button" id="vx" aria-label="Close video">&times;</button></div><video controls playsinline preload="none" poster="{H.escape(href[:-4], quote=True)}-p.jpg" src="{H.escape(href, quote=True)}"></video></dialog>'
+        vhref = head.get('tutorial', '').strip() if kind != 'video' else href
+        if vhref:
+            vlabel = 'View tutorial/prototype' if kind == 'video' else 'View tutorial'
+            vbtn = f'<a class="btn proto-btn rv" id="proto" href="{H.escape(vhref, quote=True)}" style="--btn-bg:var(--lime)" aria-haspopup="dialog">{box.format(play)}<span class="btn-label">{vlabel}</span></a>'
+            href_v = vhref
+            dlg = f'<dialog class="vdlg" id="vdlg" aria-label="{H.escape(head["name"], quote=True)} tutorial video"><div class="vbar"><span class="mono">{inl(head["name"])} · tutorial</span><button class="vx" type="button" id="vx" aria-label="Close video">&times;</button></div><video controls playsinline preload="none" poster="{H.escape(href_v[:-4], quote=True)}-p.jpg" src="{H.escape(href_v, quote=True)}"></video></dialog>'
             js = "(function(){var b=document.getElementById('proto'),d=document.getElementById('vdlg');if(!b||!d||!d.showModal)return;var v=d.querySelector('video');b.addEventListener('click',function(e){e.preventDefault();d.showModal();v.play().catch(function(){});});document.getElementById('vx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){v.pause()});})();"
-        else:
-            proto = f'<a class="btn proto-btn rv" href="{H.escape(href, quote=True)}" target="_blank" rel="noopener" style="--btn-bg:var(--lime)">{box.format(ext)}<span class="btn-label">View tutorial/prototype<span class="sr-only"> (opens in a new tab)</span></span></a>'
+            proto = vbtn
+        if kind != 'video':
+            llabel = 'View prototype' if vhref else 'View tutorial/prototype'
+            lbtn = f'<a class="btn proto-btn rv" href="{H.escape(href, quote=True)}" target="_blank" rel="noopener" style="--btn-bg:var(--lime)">{box.format(ext)}<span class="btn-label">{llabel}<span class="sr-only"> (opens in a new tab)</span></span></a>'
+            proto = f'<div style="display:flex;flex-wrap:wrap;gap:12px">{vbtn}{lbtn}</div>' if vhref else lbtn
     lede = f'<p class="rv" style="margin:0;max-width:60ch;font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em">{inl(head["lede"])}</p>' if head.get('lede') else ''
     hero = ''
     if head.get('hero'):
