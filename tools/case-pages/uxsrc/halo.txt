@@ -13,44 +13,44 @@ tags: Personal safety | Wearable + app | Research | Accessibility
 cardsub: Personal safety · Wearable + app
 proto: video | ux/halo/tutorial.mp4
 
-# 01 / TL;DR || The 30 second version
+# 01 · TL;DR || The 30 second version
 card: The problem // Safety apps fail exactly when they are needed. :: They assume a calm user with a free hand and an unlocked phone. Fear takes all three away, and pulling a phone out of a bag on a crowded bus can make things worse.
 card: The move // Take the phone out of the critical path. :: A ring you would wear anyway starts the emergency without looking. The phone does the rest: location to contacts, nearby HalO users alerted, alarm and light on the ring, all at once.
-card: The decision I'd defend hardest // A 2 second hold, then a 5 second silent cancel. :: Designed around false triggers, because a safety product that cries wolf gets taken off.
+card: The decision I'd defend hardest // A 2 second hold, then a 5 second silent cancel. :: Designed around false triggers, because a safety product that cries wolf gets taken off. :: _hold 2s · silent cancel 5s · SOS_
 label: Outcome
-p: **A ring concept, Figma designs and a working app prototype.** Nothing has shipped, so there are no live numbers. Instead I set the targets I would hold this product to before trusting it with anyone's safety.
-stat: 100 % | SOS fired correctly on first try, under simulated stress
+p: **A ring concept, Figma designs and a working app prototype.** Nothing has shipped, so there are no live numbers. These two targets set the shape of the SOS mechanic.
+stat: 100% | SOS fired correctly on first try, under simulated stress
 stat: <1 | Accidental SOS per user, per month
 
-# 02 / The problem || Asking for help can be its own obstacle.
+# 02 · The problem || Asking for help can be its own obstacle.
 p: Every safety app I audited, from bSafe to Noonlight to the SOS built into the phone, treats the phone as the trigger. So the phone has to be reachable, unlocked and usable at the exact moment all three are hardest.
-diagram: d-obstacles | Four things an SOS button depends on, each removed by a commute: a free hand, a visible screen, a working signal and time to think, with how HalO replaces each one
+diagram: d-obstacles | Each commute removes one thing an SOS button depends on. Priya, on a crowded bus in Bengaluru with her phone in her bag and people close by, loses a free hand: HalO lets her thumb press the ring on the same hand. A visible screen: the ring has no screen, so there is nothing to look at. Kavitha, on a rural walk in Sullia where coverage drops on the way, loses a working signal: contacts are on the device, with SMS when data drops. Fear, for both of them, means shaking hands and no time to think: one 2 second hold, with no menus and no reading.
 small: Each commute removes at least one thing an SOS button depends on. The green lines show how HalO replaces each one.
 quote: How might we :: How might we get someone from fear to help when the screen is not available?
-p: The women I designed for already take precautions. The gap is the moment itself. It had to work in a city and a village, under stress without looking down, and be discreet enough to wear every day.
+p: The women I designed for already take precautions. What fails them is the moment itself. The answer had to work in a city and a village, under stress without looking down, and be discreet enough to wear every day.
 
-# 03 / My role and constraints || One designer, four months, and one test every idea had to pass.
+# 03 · My role and constraints || One designer, four months, and one test every idea had to pass.
 p: I worked alone, end to end: research synthesis, product definition, interaction and visual design in Figma and FigJam, and the interactive prototype. Most of my first drafts failed the test below. The ones that survived took the screen out of the critical path.
-diagram: d-constraints | The test every idea had to pass, could you do this with shaking hands without looking down, split into four constraints and the part of the design each one shaped, plus the limits of this concept
+diagram: d-constraints | The test: could you do this with shaking hands, without looking down? It splits into four constraints. No screen in the emergency, because her phone is in a bag, eyes up, hands unsteady: ring trigger, 2 second hold. Nothing that marks her, because no device or gesture should say "safety product": ring form, palm-facing panel. Works at the edge of the network, because patchy coverage and no data are normal for Kavitha: contacts on device, SMS fallback. Many languages, low app fluency, because English-only setup is a locked door: language first, EN, HI, KN, TA. Limits of this concept: solo, 4 months, no primary interviews, no hardware built, alerts simulated in the prototype.
 small: Each constraint, the reason for it, and the part of the design it shaped. The bottom row is what this concept could not cover.
 
-# 04 / Research || Published evidence, two contexts, and one shared fear.
+# 04 · Research || Published evidence, two contexts, and one shared fear.
 p: I started with a published study of how women in Bengaluru perceive safety on buses, then looked at what changes outside the city. I grouped the findings by the moments when asking for help could break down.
-diagram: d-research | Four evidence sources feeding an affinity map of Priya versus Kavitha, which produces five themes: discretion, accessibility, proportionate response, readiness and connectivity
-small: The bus study measures how safe women feel. It shaped the scenarios and constraints, not proof that a ring works. The audit showed every app starts on the phone, while invisaWear proves discreet jewellery can pair with one.
+diagram: d-research | Evidence: a bus safety study of 614 women (Verma et al. 2020, 422 in Bengaluru and 192 in Ahmedabad); 2 World Bank reports (city: lighting, walkable routes; rural: few buses, poor roads); a WHO estimate that 1 in 3 women face lifetime violence, wider than commuting and used as context only; and a product audit of 4 apps, where bSafe, Noonlight and phone SOS start on the phone, and invisaWear is smart jewellery. Synthesis: an affinity map of Priya versus Kavitha. Five themes: discretion, inconspicuous enough for a crowd; accessibility, a touch trigger, language first, readable at a glance; proportionate response, a different step for uneasy, worried and in danger; readiness, ring and contacts set before she leaves; connectivity, store what can be stored and be clear about what sends.
+small: The bus study measures how safe women feel. I used it to shape scenarios and constraints. It doesn't show that a ring works. The audit showed every app starts on the phone, while invisaWear proves discreet jewellery can pair with one.
 label: Empathy map
 h: What they say, versus what they are actually thinking.
-diagram: d-empathy | Empathy maps for Priya and Kavitha: what each says, thinks, does and feels
+diagram: d-empathy | Empathy maps. Priya, urban. Says: "Most safety apps are complicated in an emergency." "I need something quick and reliable." Thinks: "What if my phone is out of reach when I need help?" "Something that blends into my lifestyle." Does: shares live location, avoids going out alone at night, picks safer routes. Feels: anxious on late trips, frustrated by complex tools, hopeful tech can help. Kavitha, rural. Says: "Technology is confusing." "I wish there was an easy way to call for help." Thinks: "What if no one is around to help me?" "I need something simple that works offline." Does: avoids isolated paths, walks in groups, finds a basic phone or a whistle not enough. Feels: fearful on dark roads, frustrated by poor infrastructure, anxious help won't come quickly. Both say they want a faster alert. Both are thinking about the same two fears: my phone is out of reach, and no one is around. A better app screen answers neither, so the trigger moved off the phone.
 small: The quoted lines are the personas' voices, written from the published research.
 
-# 05 / Users || Two commuters with the same need and almost opposite constraints.
+# 05 · Users || Two commuters with the same need and almost opposite constraints.
 p: Both want someone to help them when they need it. Priya's commute tests discretion in a crowd. Kavitha's tests how much the emergency assumes about the phone, the network and reading under pressure.
-card: Urban commuter // Priya Sharma, 27 :: Marketing professional · Bengaluru :: _"I feel unsafe during late-night commutes. Current safety apps feel complicated, and I don't want a bulky or obvious device."_ :: **Frustrations.** Crowded or late trips feel unsafe. A visible device marks her as vulnerable. Menus cost time when she needs to act. :: **Goals.** A one-handed gesture. A ring she'd wear as jewellery. Choice of call, share or SOS. :: **For the design:** discretion has to be built into the form, not offered as a setting.
-card: Rural commuter · Sets the floor // Kavitha Devi, 38 :: Farmer · Sullia, Karnataka :: _"I feel unsafe walking alone to the market and fields. Technology is confusing. I wish there was an easy way to call for help."_ :: **Frustrations.** Help may be far away. Coverage drops in and out. Apps assume English and confidence. :: **Goals.** A trigger found by touch. Setup in a language she reads. To know what still sends offline. :: **For the design:** anything needing data, English or multi-step navigation in an emergency will not work.
+card: Urban commuter // Priya Sharma, 27 :: Marketing professional · Bengaluru :: _"I feel unsafe during late-night commutes. Current safety apps feel complicated, and I don't want a bulky or obvious device."_ :: **Frustrations:** Crowded or late trips feel unsafe · A visible device marks her as vulnerable · Menus cost time when she needs to act :: **Goals:** A one-handed gesture · A ring she'd wear as jewellery · Choice of call, share or SOS :: **For the design:** discretion has to be built into the form, not offered as a setting.
+card: Rural commuter · Sets the floor // Kavitha Devi, 38 :: Farmer · Sullia, Karnataka :: _"I feel unsafe walking alone to the market and fields. Technology is confusing. I wish there was an easy way to call for help."_ :: **Frustrations:** Help may be far away · Coverage drops in and out · Apps assume English and confidence :: **Goals:** A trigger found by touch · Setup in a language she reads · To know what still sends offline :: **For the design:** anything needing data, English or multi-step navigation in an emergency will not work.
 note: Why Kavitha sets the floor :: Priya fits the defaults most pattern libraries assume. Kavitha gets none of them. I treated her constraints as non-negotiable, and the ring trigger, offline fallback and language first all came from that. Each one made the product better for Priya too.
 small: Both are composite personas built from published research.
 
-# 06 / Design principles || One rule above the rest, and one for each research theme.
+# 06 · Design principles || One rule above the rest, and one for each research theme.
 p: When two ideas competed, these decided it. Every decision in the next section traces back to one of them.
 quote: The one rule above the rest :: Never reach for the phone.
 card: From discretion // Look like jewellery, act like an alarm. :: Ring form, palm-facing panel, a Fake Call that looks native.
@@ -59,144 +59,112 @@ card: From proportionate response // Match the response to the threat. :: The th
 card: From readiness // Decide before you leave. :: Setup, ring settings and contacts chosen ahead of time.
 card: From connectivity // Tell the truth about delivery. :: Contacts on the device, SMS fallback, delivery status.
 
-# 07 / Key decisions and trade-offs || Four decisions, and what each one cost.
+# 07 · Key decisions and trade-offs || Four decisions, and what each one cost.
 label: Decision 1 · Form factor · Never reach for the phone
 h: Where should the SOS start?
 p: I sketched bands, cuffs, rings, clasp bracelets and domes, and judged each by the physical act of asking for help.
-diagram: sketches | Early sketches of bands, cuffs, rings, clasps and domes
-small: Early sketches of bands, cuffs, rings, clasps and domes.
+figs: sketches | Early sketches of bands, cuffs, rings, clasps and domes.
 card: Ruled out // Phone only :: The phone is the thing she can't reach.
 card: Ruled out // Pendant :: Easy to reach, but pulling it into place makes the gesture visible.
 card: Ruled out // Bracelet :: Competes with a watch, and the wrist gesture is hard to hide.
 card: Chosen // Ring :: The thumb reaches a palm-facing panel on the same hand: one-handed, eyes-free and invisible at once.
-note: What the ring cost :: Hard limits on battery and radio range, so the ring only triggers and the phone does everything else.
+p: **What the ring cost:** hard limits on battery and radio range, so the ring only triggers and the phone does everything else.
 label: Decision 2 · Product shape · Match the response to the threat
 h: A ladder with three rungs, not a panic button.
 p: Most of a bad commute sits between fine and emergency, and most safety products only design for the two ends.
-diagram: d-ladder | A three-rung ladder: uneasy, Fake Call; worried, Tag Along; in danger, Ring SOS. The lower two live in the app and need the phone, the SOS starts on the ring with no screen
-card: Why it was worth it :: A fake call is deniable, so it draws no attention. If an SOS fires later, her Tag Along match already knows where she is. At the top everything fires in parallel, so one failed step cannot block the rest.
-card: What I gave up :: Simplicity. Three responses are more to learn than one button, and the lower rungs need the phone in hand. Tag Along also raises trust and safety questions about matching strangers that still need a review.
+rows: Why it was worth it | A fake call is deniable, so it draws no attention. If an SOS fires later, her Tag Along match already knows where she is. At the top everything fires in parallel, so one failed step cannot block the rest.
+rows: What I gave up | Simplicity. Three responses are more to learn than one button, and the lower rungs need the phone in hand. Tag Along also raises trust and safety questions about matching strangers that still need a review.
+diagram: d-ladder | Threat rises up a ladder of three rungs. Uneasy: Fake Call, a realistic incoming call, deniable, so it commits her to nothing. Worried: Tag Along, a matched companion and her contacts can see where she is, in-app contact only. In danger: Ring SOS, everything fires at once: contacts, nearby HalO users, alarm and light on the ring. The lower two rungs live in the app with the phone needed; the SOS starts on the ring with no screen.
 label: Decision 3 · The trigger · The one I'd defend hardest
 h: A 2 second hold, then 5 silent seconds to cancel on the phone.
 p: A ring bumps tables, catches on gloves and presses against bag straps all day. A one-press SOS would alarm her contacts and nearby users for nothing, and after two or three false alarms she would take it off.
-diagram: d-trigger | What HalO does: the ring is pressed; if not held for 2 seconds the bump is ignored; if held, the phone buzzes once with 5 silent seconds to cancel; if ignored the SOS fires
-card: Why the cancel lives on the phone :: If she meant it, she ignores the phone and the SOS goes out. If it was an accident, the phone is usually what is in front of her. A longer hold would filter more bumps, but adrenaline distorts time: two seconds can already feel like ten.
-card: What I gave up :: About 7 seconds before the alert goes out. Whether 2 seconds holds up for someone genuinely scared is the first thing I would test before this concept earns a build.
+rows: Why the cancel lives on the phone | If she meant it, she ignores the phone and the SOS goes out. If it was an accident, the phone is usually what is in front of her. A longer hold would filter more bumps, but adrenaline distorts time: two seconds can already feel like ten.
+rows: What I gave up | About 7 seconds before the alert goes out. Nobody has tested yet whether 2 seconds holds up for someone who is genuinely scared.
+diagram: d-trigger | What HalO does: hold 2 seconds, then 5 seconds to cancel. The ring is pressed. Held for 2 seconds? If no, the bump is ignored and nothing is sent. If yes, the phone buzzes once, with 5 silent seconds to cancel. If ignored, the SOS fires, with no second tap when it's real. If cancelled by accident, no alert went out.
 label: Decision 4 · Onboarding · Design for Kavitha first
 h: Language before anything else.
-p: One extra tap for Priya. The whole product for Kavitha.
-table: Step | The common pattern | HalO, under 3 minutes
-tr: 1 | Welcome | Language
-tr: 2 | Sign up, in English | Pair the ring, learn the hold
-tr: 3 | Settings | Two contacts
-tr: 4 | Language · locked | Home, listening
-tr: Result | A locked door for Kavitha: she never reaches the setting. | Every word after the first screen is in a language she reads. The only typing is two phone numbers.
-note: The trade-off :: One more screen before any value, and four languages to start. Copy is written plainly so it survives translation.
+p: It costs Priya one extra tap, and it decides whether Kavitha can use the product at all.
+card: The common pattern :: 1 Welcome · 2 Sign up, in English · 3 Settings · 4 Language · locked :: A locked door for Kavitha: she never reaches the setting.
+card: HalO, under 3 minutes :: 1 Language · 2 Pair the ring, learn the hold · 3 Two contacts · 4 Home, listening :: Every word after the first screen is in a language she reads. The only typing is two phone numbers.
+p: **The trade-off:** one more screen before any value, and four languages to start. Copy is written plainly so it survives translation.
 
-# 08 / The flows || One setup, one hub, five things she can do.
-p: Setup happens once, calmly. After that, Home lets her jump straight to whichever response fits the moment.
-diagram: d-flows | First run once: language, the promise, three responses, meet the ring, pair the ring, two contacts. Then Home, pick any rung: SOS, Fake Call, Tag Along, Route, and Ring plus contacts
-phones3: s-language | **Language.** The first question, in each language's own script. ;; s-home | **Home.** Hold pad, route search and every rung on one screen. ;; s-cancel | **Silent cancel.** The countdown and the one way out. ;; s-sos | **SOS active.** Status only, readable at a glance. ;; s-fakecall | **Fake Call.** Looks like a real call, on purpose. ;; s-tagalong | **Tag Along.** Companion ETA, contact and an exit in view.
-list: **No fixed order.** She can open Fake Call, Tag Along or SOS from Home without climbing through the lower rungs first.
-list: **Tag Along keeps numbers private.** Calls and messages stay in the app, sharing with her own contacts is a separate yes or no, and she can end the session early.
-list: **Settings stay out of the emergency.** Gestures, alarm volume, flashlight and contacts are all set ahead of time.
+# 08 · The flows || Set up once, then every response is one tap from Home.
+p: Setup happens once, while she is calm. After that, Home gives her every rung of the ladder on one screen, and the ring can start an SOS without the phone at all.
+diagram: d-flows | First run, once: Language, The promise, Three responses, Meet the ring, Pair the ring, Two contacts. Then Home, where she can pick any rung. SOS: hold 2s, 5s cancel, SOS active, I'm safe. Fake Call: incoming call, answer, end call. Tag Along: find a match, request, walk together, arrive and rate. Route: destination, compare routes, journey, share? Ring and contacts: ring status, configure, edit contacts.
+small: She can open Fake Call, Tag Along or SOS straight from Home. Nothing makes her climb through the lower rungs first.
+label: The SOS, step by step
+h: From a thumb on the panel to "the all-clear is on its way".
+diagram: d-sos | On the ring, with no screen: her thumb presses the back panel. Held 2s? If no, the bump is ignored and nothing is sent. If yes, on the phone: it buzzes once, with 5 silent seconds to cancel. If she taps Cancel: "Cancelled. No one was told.", a fix from the review. If she ignores it, the SOS fires and everything goes at once: location to her contacts, nearby HalO users alerted, and alarm and light on the ring. Delivery: each contact has its own status, from Sending to Sent to "Amma opened it". With no data, an SMS goes with her last known location. With no SMS: "Not delivered yet. HalO keeps trying.", a fix from the review. Stand down: she holds "I'm safe" to confirm, and a duress PIN keeps it live, a fix from the review, where one tap used to end it. Then: "The all-clear is on its way."
+small: Dashed boxes are fixes that came out of the review in section 10. Once the SOS fires, every channel runs in parallel, so one failure can't block the others.
+phones3: s-language | **Language.** The first question, in each language's own script. ;; s-home | **Home.** Hold pad, route search and every rung on one screen. ;; s-cancel | **Silent cancel.** The countdown and the one way out. ;; s-sos | **SOS active.** Status only, readable at a glance. ;; s-fakecall | **Fake Call.** Looks like a real call, on purpose. ;; s-tagalong | **Tag Along.** Calls stay in the app, so numbers stay private. She can end it early.
 label: The ring, from the app
-h: Set up once, checked at a glance, never touched mid-emergency.
+h: Set up once, checked at a glance, never touched during an SOS.
+list: The status screen answers "is it ready?" before anything else: connection, battery in days rather than only a percentage, and whether the trigger is live.
+list: She can pause the trigger with one tap when she's home and the ring will get knocked about.
+list: Light and alarm are short presses because a mistake costs nothing. Anything hard to undo is a hold.
+list: The SOS hold defaults to 2 seconds and can be set from 1 to 3. The screen gives the trade-off in one line: short enough for shaking hands, long enough that a bag strap never gets there.
+list: The taser row is left over from early exploration. Section 11 covers why I'd cut it.
 phones3: s-ring | **Ring status.** Ready or not, in one line. ;; s-gestures | **Gestures.** Presses for light and sound, holds for the rest. ;; s-levels | **Levels.** Strength, brightness and volume.
-list: **Status answers "is it ready?" first.** Connection, battery in days rather than percent alone, and whether the trigger is live sit above the ring itself.
-list: **Pausing is one tap,** for when she is home and the ring will be knocked about. The review found a paused trigger still reads "listening", so a paused banner is the fix.
-list: **The gesture matches the stakes.** Light and alarm are short presses because a mistake costs nothing. Anything hard to undo is a hold.
-list: **The SOS hold defaults to 2 seconds,** adjustable from 1 to 3, and the screen explains the trade-off in one line: short enough for shaking hands, long enough that a bag strap never gets there.
-list: **The taser row comes from early exploration.** The screen already says HalO ships with alarm and light only where it is restricted, and section 11 explains why I would cut it.
-small: Two gestures can still share the same press count. The fix, blocking duplicates and naming the gesture already using it, is in the review findings.
 
-# 09 / Visual design system || Dark, quiet, and only two colours, both signals.
-p: Built on the Opal design system. Hierarchy comes from white at set opacities and weight, so colour is free to mean one thing each.
-label: Colour
-swatch: #040404 | Ground #040404 ;; #1d1d1d | Surfaces white 2 / 5 / 12% ;; #ffffff | Text white 100 / 80 / 50% ;; #1A8A6B | Safe #1A8A6B ;; #35C79A | Safe #35C79A ;; #E5484D | SOS #E5484D
-list: **Green** means safe, live or nearby.
-list: **Red** means SOS and nothing else, so it is never spent on decoration or errors.
-label: Type
-h: Hold the panel on the back.
-p: Two seconds, with your hand still at your side.
-list: System UI only, four weights.
-list: Headlines bold, tracking −0.022em, line height 1.04, white fading to 70%.
-list: Body 15 to 17px at 80% white, line height 1.6.
-label: Components
-list: One primary action per screen: a white pill, 54px tall.
-list: Secondary actions use glass with a hairline border.
-list: Elevation is a soft white glow, never a dark shadow. Radii 12 to 32px.
-label: Motion and exceptions
-list: Ease-out, 240 to 350ms. Forward slides left, back slides right.
-list: SOS screens are takeovers that fade and scale in, so they never feel like the next page.
-list: **Fake Call breaks the system on purpose.** It copies the native call screen, because a fake call only works if the person next to her believes it.
-note: Accessibility held up in review :: Every tap target cleared 44px, secondary text cleared 5:1 contrast on the dark ground, and status always pairs text and icon with colour.
+# 09 · Visual design system || A dark, quiet UI with two colours, and each one means one thing.
+p: The app is built on the Opal design system. White at set opacities carries the hierarchy, which leaves green free to mean safe and red free to mean SOS.
+diagram: d-visual | Calm, on Home, and takeover, on SOS. Hold 2s and the cancel window passes, and the SOS screen fades and scales in, never sliding like the next page. Home: bold, tight headlines with tracking −0.022em, white fading to 70%; green means safe, live and nearby, and the radar shows HalO users around her; glass and hairline, a white 5% surface with a 0.8px border at 12%; hierarchy from opacity, text at 100, 80 and 50% white, never a new colour; every rung one tap, with Tag Along, Fake Call and contacts on Home; a white pill is primary, one per screen, 54px tall. SOS: red means SOS, nowhere else, not errors or decoration; body copy 15 to 17px at 80% white, line height 1.6; status pairs text and an icon, so colour is never the only signal; big numerals make elapsed time readable at a glance; secondary actions are glass, so "I'm safe" stays quiet. Tokens: Ground #040404, Surfaces white 2/5/12%, Text white 100/80/50%, Safe #1A8A6B and #35C79A, SOS #E5484D. Motion: ease-out, 240 to 350ms. Radii 12 to 32px. Glow, never a dark shadow.
+small: Home and the SOS takeover share one system. The only thing that changes is which signal colour is allowed on screen.
+card: Type // Hold the panel on the back. :: Two seconds, with your hand still at your side. :: System UI only, in four weights. :: Forward navigation slides left and back slides right. SOS screens are the exception: they take over the screen so they never read as the next page.
+card: Buttons, and the one exception // Continue · Not now :: Fake Call breaks the system on purpose. It copies the native call screen, because a fake call only works if the person next to her believes it. :: In the review, every tap target cleared 44px and secondary text cleared 5:1 contrast on the dark ground.
 
-# 10 / Testing and iteration || I walked through the built prototype the way Priya would.
-p: An expert review, not a study with participants. Half the tasks ran end to end. The other half showed me where the prototype still breaks its own promises.
-diagram: d-review | Method: cognitive walkthrough of 8 tasks, Nielsen's 10 heuristics, and axe-core WCAG 2.1 AA on 14 screens. 4 of 8 tasks ran end to end; 10 issues by severity: 1 critical, 4 high, 4 medium, 1 low
+# 10 · Testing and iteration || I walked through the built prototype the way Priya would.
+p: This was an expert review with no participants. Four of the eight tasks ran end to end. The other four showed me where the prototype still breaks its own promises.
+diagram: d-review | Method: an expert review of the built prototype, with no participants: a cognitive walkthrough of 8 tasks, Nielsen's 10 heuristics, and axe-core, WCAG 2.1 AA on 14 screens plus manual checks. 8 tasks, 4 ran end to end. Passed: set up ring and two contacts, send an SOS from Home, cancel an accidental SOS, fake a call to leave. Failed: stand down after an SOS (too easy), walk with a companion (stuck), plan a route to Cubbon Park (wrong result), pause the trigger, then check it (misleading). 10 issues by severity: 1 critical, 4 high, 4 medium, 1 low. Accessibility: 0 automated WCAG failures. The manual check found 1: Tag Along Message and Call are not real buttons.
 table: Severity | What I found | Fix
-tr: **Critical** | Copy promises delivery it can't guarantee. Setup says alerts arrive "with or without a signal", and the SOS screen says "there is nothing else you need to do". | "Saved on this phone. If there's no signal, HalO keeps trying and tells you." Add a "not delivered yet, retrying" state.
+tr: **Critical** | The copy promises delivery it can't guarantee. Setup says alerts arrive "with or without a signal", and the SOS screen says "there is nothing else you need to do". With no signal nothing arrives, and she might stop looking for other help. | "Saved on this phone. If there's no signal, HalO keeps trying and tells you." Add a "not delivered yet, retrying" state.
 tr: **High** | "I'm safe" ends an SOS in one tap, so anyone holding her phone can cancel it. | Hold to confirm, an optional PIN, and a duress PIN that looks like a stand-down but keeps the alert live.
-tr: **High** | A paused trigger still reads "Connected and listening". | A paused banner on Home and Ring, with auto-resume.
-tr: **High** | Onboarding says "In danger: one press", contradicting the 2 second hold. | "Hold the back panel for two seconds."
-tr: **High** | Tag Along's Message and Call look like buttons but are plain text, invisible to a screen reader. | Make them real, labelled buttons.
-tr: Medium | Tag Along lists unverified strangers, and the fake caller and a companion share a name. | Show how each person was verified, let her choose, let her name the fake caller.
+tr: **High** | A paused trigger still reads "Connected and listening", and Home shows nothing. | A paused banner on Home and Ring, with auto-resume.
+tr: **High** | Onboarding says "In danger: one press", which contradicts the 2 second hold. | "Hold the back panel for two seconds."
+tr: **High** | Tag Along's Message and Call look like buttons but are plain text, and a screen reader can't find them. | Make them real, labelled buttons.
+label: 4 medium and low findings
+table: Severity | What I found | Fix
+tr: Medium | Tag Along lists strangers with no sign of verification, and the fake caller and a companion share the name "Arjun Menon". | Show how each person was verified, let her choose, and let her name the fake caller.
 tr: Medium | Flashlight and alarm can be set to the same number of presses. | Block duplicates and name the gesture already using it.
-tr: Medium | Every destination routes to MG Road. | Wire the destination to the route before any user test.
-tr: Low | No confirmation after Cancel, and Continue sits partly below the fold at 390×844. | "Cancelled. No one was told." Keep Continue in view.
-note: What held up :: The countdown made cancelling feel safe, per-contact status answered "did anyone get it?" without another screen, and setup can't finish without two contacts, so an SOS always has someone to reach.
+tr: Medium | Every destination routes to MG Road, and the arrival time equals the current time. | Wire the destination to the route before any user test.
+tr: Low | No confirmation after Cancel, Continue sits partly below the fold at 390×844, and "Stood down" is jargon. | "Cancelled. No one was told." Keep Continue in view. Try "Alert stopped."
+list: Some things held up. The countdown made cancelling feel safe, per-contact status answered "did anyone get it?" without another screen, and setup can't finish without two contacts, so an SOS always has someone to reach.
 label: Iteration · UX writing
-h: Words for a reader whose hands are shaking.
-quote: The rule :: Each line states one true thing that has already happened.
-table: Moment | Before | After
-tr: Countdown | "Sending your SOS." | "Your SOS goes out in 4 seconds. Nothing has been sent yet. Cancel now and no one is told." The headline and the countdown no longer disagree.
-tr: Active alert | "Location sent" ticked the instant the SOS fired. | Sending, sent and opened are separate. "Amma opened it" shows only once she has it. No promise the network hasn't kept.
-tr: All-clear | "Amma and Rahul have been told you are safe." | "The all-clear is on its way to Amma and Rahul." It hasn't landed yet.
-tr: Route label | "Safest route" | "Better lit. 4 min more than the quickest route, busier, two places open late." A trade-off she can judge, not a promise.
-note: The line I'd defend in a content review :: "Nothing has been sent yet. Cancel now and no one is told." The cancel window only calms her if the copy proves nothing has left the phone, so the mechanism and the sentence are one decision.
-small: Every SOS string is written in the fewest words that survive translation into Kannada, Tamil and Hindi.
+h: Rewriting the copy for someone whose hands are shaking.
+diagram: d-copy | V1, in the prototype: "Sending your SOS." It says "sending" but nothing has gone out, while the line below, "Nothing has gone out yet. Your phone stays silent either way.", says it hasn't: two claims, one is false. "Cancel if this was an accident." gives no word on what Cancel actually does. The rule: one true thing that has already happened, applied to every SOS string. V2, the rewrite: "Your SOS goes out in 4 seconds. Nothing has been sent yet. Cancel now and no one is told." The headline equals the countdown: both say "not yet". It says what Cancel does: "no one is told" is what makes cancelling feel safe. After Cancel: "Cancelled. No one was told." (new).
+small: The countdown screen before and after. The cancel window only calms her if the copy proves nothing has left the phone. Every SOS string uses the fewest words that still survive translation into Kannada, Tamil and Hindi.
+table: String | Before | After
+tr: Active alert | "Location sent" ticked the instant the SOS fired. | Sending, sent and opened are separate. "Amma opened it" shows only once she has it. **No promise the network hasn't kept.**
+tr: All-clear | "Amma and Rahul have been told you are safe." | "The all-clear is on its way to Amma and Rahul." **It hasn't landed yet.**
+tr: Route label | "Safest route" | "Better lit. 4 min more than the quickest route, busier, two places open late." **She gets a trade-off to judge instead of a promise.**
 
-# 11 / Edge cases and ethics || Where it fails, and where it could do harm.
-p: A safety product is judged by its worst moment. These are the ones I designed for, the two still open, and the parts I would cut or gate.
-label: When something fails
-rows: Ring pressed by accident | The 2 second hold filters bumps, and the 5 second silent cancel catches the rest.
-rows: Mobile data drops | The SOS falls back to SMS with her last known location.
-rows: No data and no SMS | The app says it could not send, and never implies someone was told.
-rows: Ring not ready | Ring status shows connection, battery and listening first.
-rows: Someone grabs her phone · **Open** | One tap on "I'm safe" ends the SOS. Fix: hold to confirm, a PIN and a duress PIN.
-rows: Trigger paused at home · **Open** | It still reads "listening". Fix: a paused banner and auto-resume.
-label: Where it could cause harm
-rows: Shock deterrent · **Cut** | Restricted in most of India. The alarm and flash keep the core value.
-rows: Tag Along matching · **Gated** | A match is also a target. Opt-in, identity-masked, session-only and rated, with legal and trust and safety sign-off first.
-rows: Crowd-reported risk zones · **Gated** | Can encode bias, as Citizen showed. Verify reports and let them decay.
-rows: "Safest route" · **Reworded** | A promise she can't rely on. Show the trade-off instead.
-list: **The concept survives losing the deterrent.** That told me the real product is the trigger and alert chain, not the hardware.
-list: **Contacts live on the device and the map is cached,** so no lookup has to succeed at the moment she triggers.
+# 11 · Edge cases and ethics || Where it fails, and where it could hurt someone.
+p: People will judge a safety product by its worst moment. On the left are the failures I designed for, two of them still open. On the right are the parts I cut, reworded or held back.
+diagram: d-edge | When something fails. Ring pressed by accident: the 2s hold filters bumps and the 5s silent cancel catches the rest. Mobile data drops: the SOS falls back to SMS with her last known location. No data and no SMS: "Not delivered yet. HalO keeps trying." It never implies that anyone was told. Ring not ready: ring status shows connection, battery and listening first. Someone grabs her phone: open, one tap on I'm safe ends it; fix: hold, PIN, duress PIN. Trigger paused at home: open, it still reads "listening"; fix: paused banner, auto-resume. Where it could cause harm. Shock deterrent: restricted in most of India; cut it, and alarm and flash keep the core value. Tag Along matching: a match is also a target; opt-in, numbers masked, session-only, rated after the walk. Crowd-reported risk zones: left out of the build, because unverified reports can encode bias (Citizen). "Safest route": a promise she can't rely on, so show the trade-off instead. Ring forced or damaged: locks her location and fires the SOS anyway. Fake caller and companion share a name: open, the same name in two places; fix: she names the fake caller.
+small: Green is handled in the design. Red is still open in the prototype, with the fix I'd make.
+list: Contacts live on the device and the map is cached, so no lookup has to succeed at the moment she triggers.
+list: The concept still works without the shock deterrent. That told me the product is the trigger and the alert chain, and the hardware extras are optional.
+list: Tag Along matches vulnerable people with strangers, so it can also be used to target them. My safeguards are a start. I wouldn't build it without legal, trust and safety, and security people reviewing it.
 
-# 12 / Impact and measuring success || What exists today, and the numbers it has to earn.
-p: HalO hasn't shipped, so I won't claim outcomes. Here is what the work produced, what the review measured, and the metrics I set before trusting it with anyone's safety.
-stat: 1 | ring form concept, from hand sketches to a 3D model
+# 12 · Impact || What four months produced, and what the review measured.
+p: HalO hasn't shipped, so I have no usage numbers to show. These are the things that exist and the results of reviewing them.
+diagram: d-timeline | What the four months produced: hand sketches of bands, cuffs, rings, clasps and domes; the ring concept, with button, flashlight, SOS panel and a 3D model; Figma flows for first run, Home and five paths out; a working prototype with 27 app states, clickable end to end; a second build with press-count gestures and a police control room row; an expert review of 8 tasks and 10 issues, each with a fix; and copy v2 plus a film, where review findings rewrote the SOS copy, with a 3 min film.
 stat: 27 | app states in a working, clickable prototype
+stat: 4 | languages at setup: English, Hindi, Kannada and Tamil
 stat: 4/8 | review tasks ran end to end, with 10 issues ranked and a fix for each
 stat: 0 | automated WCAG 2.1 AA failures across 14 screens
-quote: North star :: Daily wear rate. A ring in a drawer protects nobody.
-card: Supports it · Reliability // 100% :: of SOS fired correctly on the first try, under simulated stress. Anything less is a redesign.
-card: Supports it · False alarms // <1 :: accidental SOS per user, per month. Two or three false alarms and the ring comes off.
-card: Supports it · Speed // Time to receipt :: From trigger to a contact confirmed to have it, across data and SMS.
-small: Targets I defined for a pilot, not results.
+list: Two numbers shaped the SOS mechanic: it should fire on the first try every time, even under stress, and a user should see fewer than one accidental SOS a month. Two or three false alarms and she takes the ring off. The 2 second hold and the cancel window exist to meet the second without hurting the first. I haven't measured either yet.
+list: A ring in a drawer protects nobody, so I treated wearability as a safety feature. That is why discretion and battery life in days get so much weight in the ring screens.
+list: For an emergency, the number that matters most is the time from trigger to a contact who has actually received the alert, over data or SMS. That's why the SOS screen tracks delivery per contact.
 
-# 13 / Reflection || What this project changed about how I design.
+# 13 · Reflection || What this project changed about how I design.
 label: What I learned
-list: **Fear is a usability constraint, and it's measurable.** Simplifying a screen helps a calm user. Removing the screen is what helps a frightened one.
-list: **The user furthest from my own experience made the best decisions.** Offline-first, SMS fallback and language first all came from starting with Kavitha.
-list: **Make waiting visible.** A cancel window prevents false alarms and delays real ones, so its timing has to earn its place.
-list: **Design for delivery.** Starting, leaving the phone and being received are three different events, and each needs its own status.
+list: Fear is a usability constraint, and you can design against it. Most of my early flows failed the shaking-hands test. Simplifying a screen helps a calm user, but a frightened one needs the screen gone.
+list: The user furthest from my own experience led to my best decisions. Offline-first, the SMS fallback and language first all came from starting with Kavitha and designing outward.
+list: A cancel window prevents false alarms but also delays real ones, so its length has to be argued for.
+list: Starting an alert, the alert leaving the phone, and a contact receiving it are three different events. Each one needs its own status.
 label: Honest limits
-list: Grounded in published research, not interviews with the women I designed for.
-list: The ring isn't built, so battery, range and haptics are unknown.
-list: Alerts are simulated in the prototype.
-label: Before this earns a build
-list: Stress-test the 2 second hold with a test ring. Bar: every participant triggers it first try, uncoached.
-list: Interview commuters in Bengaluru and Sullia, in their own languages.
-list: Get legal and trust and safety sign-off on Tag Along.
+list: The work rests on published research. I didn't interview the women I designed for, so I don't know how they describe unsafe moments in their own words, or whether three rungs match how fear actually escalates.
+list: Adrenaline distorts time, and 2 seconds can feel like five. The hold length is the assumption most likely to be wrong, and nobody has tried it under stress.
+list: The ring isn't built, so battery, range and haptics are unknowns. Alerts in the prototype are simulated.
+list: If I started again, I'd talk to commuters in Bengaluru and Sullia, in their own languages, before sketching a single ring.

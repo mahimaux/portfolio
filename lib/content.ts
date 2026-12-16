@@ -560,7 +560,7 @@ export const process = [
     "href": "cases/halo.dc.html",
     "thumb": "work/halo.webp",
     "thumbAlt": "The HalO ring and companion app on a phone",
-    "readTime": "16 min read"
+    "readTime": "15 min read"
   },
   {
     "n": "02",
@@ -576,10 +576,26 @@ export const process = [
     "href": "cases/reframe.dc.html",
     "thumb": "work/reframe.webp",
     "thumbAlt": "Reframe running on a tablet",
-    "readTime": "18 min read"
+    "readTime": "20 min read"
   },
   {
     "n": "03",
+    "title": "PVR Cinemas",
+    "sub": "Know your view before you pay for the seat.",
+    "body": "A concept feature for the PVR Cinemas booking flow. Pick your seats, tap \"See simulated view\", and see the screen from exactly where you'll sit.",
+    "tags": [
+      "Booking flow",
+      "3D seat view",
+      "Personal concept"
+    ],
+    "color": "#2e3bff",
+    "href": "cases/pvr.dc.html",
+    "thumb": "work/pvr.webp",
+    "thumbAlt": "The simulated view of the screen from a seat in the 3D cinema hall",
+    "readTime": "8 min read"
+  },
+  {
+    "n": "04",
     "title": "Steer",
     "sub": "Taking a driving school off the group chat.",
     "body": "Steer gives supervisors one live view of the school and gives instructors a clear view of the next lesson.",
@@ -592,10 +608,10 @@ export const process = [
     "href": "cases/steer.dc.html",
     "thumb": "work/steer.webp",
     "thumbAlt": "The Steer logo on a laptop",
-    "readTime": "12 min read"
+    "readTime": "11 min read"
   },
   {
-    "n": "04",
+    "n": "05",
     "title": "ATLAS",
     "sub": "Delegate the work. Keep the judgment.",
     "body": "A control center that lets people hand multi-step work to AI agents, approve exactly what goes out, and recover the work when a run breaks.",
@@ -608,23 +624,7 @@ export const process = [
     "href": "cases/atlas.dc.html",
     "thumb": "work/atlas.webp",
     "thumbAlt": "ATLAS Mission Control on a tablet",
-    "readTime": "9 min read"
-  },
-  {
-    "n": "05",
-    "title": "Lineage",
-    "sub": "Recover the shadow. Keep the progress.",
-    "body": "Creative Lineage Canvas helps a designer bring back an earlier approved element while keeping the rest of the poster as it is today.",
-    "tags": [
-      "Provenance",
-      "Design tooling",
-      "Approvals"
-    ],
-    "color": "#2e3bff",
-    "href": "cases/lineage.dc.html",
-    "thumb": "work/lineage.webp",
-    "thumbAlt": "Creative Lineage Canvas on a laptop",
-    "readTime": "15 min read"
+    "readTime": "13 min read"
   }
 ];
 
@@ -659,7 +659,7 @@ export const faqs = [
   }
 ];
 
-export const logos = ["ATLAS", "Reframe", "Lineage", "HalO", "Steer"];
+export const logos = ["ATLAS", "Reframe", "PVR Cinemas", "HalO", "Steer"];
 
 export type CaseTemplate = "feed" | "search" | "reel" | "poster" | "carousel" | "shopping" | "video";
 export type Case = {
