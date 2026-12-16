@@ -839,11 +839,11 @@ export const copy = {
   },
   "manifesto": {
     "tag": "AX · agent experience",
-    "pre": "Agent products are good at showing you what already happened. They are bad at showing you",
-    "hl": "what is about to happen.",
-    "mid": "That gap is the whole job, and it is where I",
-    "end": "design.",
-    "body": "The hard part of agent UX is not the conversation. It is the handover: the moment a person stops doing the work and starts supervising it. I design the gates in between, where someone sees the plan before it runs, reads the exact payload before approving it, sets what a task is allowed to touch, and gets their work back when a run fails.",
+    "pre": "I make products feel less like machines and",
+    "hl": "more like thoughtful",
+    "mid": "",
+    "end": "partners.",
+    "body": "I design AI experiences that feel clear, helpful, and considerate. Instead of making people work around the technology, I help products understand what they need and guide them toward what’s next.",
     "trackTag": "Three checks I design for",
     "words": [
       "Show.",
