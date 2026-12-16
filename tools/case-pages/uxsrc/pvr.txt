@@ -9,6 +9,7 @@ meta: Type | Personal concept
 hero: hero | This is a personal concept, not an official PVR product. The auditorium is made up and does not match any real hall.
 herobg: #000000
 tags: Booking flow | 3D seat view | Mobile web + desktop | Usability testing
+proto: video | ux/pvr/tutorial.mp4
 cardsub: Booking flow · 3D seat view
 
 # 01 / Problem || A seat map can't show you the screen

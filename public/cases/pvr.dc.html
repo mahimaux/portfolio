@@ -133,7 +133,7 @@ h4 + .note{margin-top:0}
       <div style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
         <h2 class="display" style="margin:0;font-size:clamp(28px,4vw,56px);line-height:1;max-width:20ch">Know your view before you pay for the seat</h2>
         <p class="rv" style="margin:0;max-width:60ch;font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em">A concept feature for the PVR Cinemas booking flow. Pick your seats, tap "See simulated view", and see the screen from exactly where you'll sit.</p>
-        
+        <a class="btn proto-btn rv" id="proto" href="ux/pvr/tutorial.mp4" style="--btn-bg:var(--lime)" aria-haspopup="dialog"><span class="btn-arrow" style="background:var(--paper);color:var(--ink);border-right:2px solid var(--ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></span><span class="btn-label">View tutorial/prototype</span></a>
         
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px"><span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">Booking flow</span><span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">3D seat view</span><span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">Mobile web + desktop</span><span class="tag" style="background:var(--paper-2);border:2px solid var(--ink)">Usability testing</span></div>
       </div>
@@ -276,8 +276,8 @@ h4 + .note{margin-top:0}
     </div>
   </section>
 </main>
-
-<script>
+<dialog class="vdlg" id="vdlg" aria-label="PVR Cinemas tutorial video"><div class="vbar"><span class="mono">PVR Cinemas · tutorial</span><button class="vx" type="button" id="vx" aria-label="Close video">&times;</button></div><video controls playsinline preload="none" poster="ux/pvr/tutorial-p.jpg" src="ux/pvr/tutorial.mp4"></video></dialog>
+<script>(function(){var b=document.getElementById('proto'),d=document.getElementById('vdlg');if(!b||!d||!d.showModal)return;var v=d.querySelector('video');b.addEventListener('click',function(e){e.preventDefault();d.showModal();v.play().catch(function(){});});document.getElementById('vx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){v.pause()});})();
 (function(){var bar=document.getElementById('bar');
 function s(){var h=document.documentElement;var m=h.scrollHeight-innerHeight;bar.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}
 addEventListener('scroll',s,{passive:true});s();
